@@ -1,0 +1,115 @@
+project:
+  name: "TailRisk Lab"
+  title: "Adaptive Extreme Value Learning for Tail Risk Estimation in Indian Equity Markets"
+  version: "1.0.0"
+  random_seed: 20270101
+
+data:
+  start_date: "2010-01-01"
+  end_date: "2026-12-29"
+  frequency: "1d"
+  primary_provider: "yahoo_chart_v8"
+  provider_disclosure: "Yahoo Finance public chart endpoint is not an official exchange API; corporate-action adjustments follow Yahoo Finance adjclose conventions."
+  primary_universe:
+    indices:
+      - symbol: "^NSEI"
+        name: "NIFTY 50"
+        sector: "Broad Index"
+      - symbol: "^NSEBANK"
+        name: "NIFTY BANK"
+        sector: "Banking Index"
+      - symbol: "^BSESN"
+        name: "SENSEX"
+        sector: "Broad Index"
+    equities:
+      - symbol: "RELIANCE.NS"
+        name: "Reliance Industries"
+        sector: "Energy & Conglomerate"
+      - symbol: "TCS.NS"
+        name: "Tata Consultancy Services"
+        sector: "Information Technology"
+      - symbol: "INFY.NS"
+        name: "Infosys"
+        sector: "Information Technology"
+      - symbol: "HDFCBANK.NS"
+        name: "HDFC Bank"
+        sector: "Banking & Financials"
+      - symbol: "ICICIBANK.NS"
+        name: "ICICI Bank"
+        sector: "Banking & Financials"
+  extended_universe:
+    - symbol: "ITC.NS"
+      name: "ITC Limited"
+      sector: "FMCG"
+    - symbol: "LT.NS"
+      name: "Larsen & Toubro"
+      sector: "Infrastructure"
+    - symbol: "SBIN.NS"
+      name: "State Bank of India"
+      sector: "Banking & Financials"
+    - symbol: "BHARTIARTL.NS"
+      name: "Bharti Airtel"
+      sector: "Telecom"
+    - symbol: "AXISBANK.NS"
+      name: "Axis Bank"
+      sector: "Banking & Financials"
+    - symbol: "HINDUNILVR.NS"
+      name: "Hindustan Unilever"
+      sector: "FMCG"
+  explanatory_series:
+    - symbol: "^INDIAVIX"
+      name: "India VIX"
+      sector: "Implied Volatility"
+      role: "Optional explanatory variable (distinct from realized volatility)"
+
+splits:
+  initial_training:
+    start: "2010-01-01"
+    end: "2018-12-31"
+  validation:
+    start: "2019-01-01"
+    end: "2020-12-31"
+  final_test:
+    start: "2021-01-01"
+    end: "latest"
+
+models:
+  confidence_levels: [0.95, 0.99]
+  baseline_window: 500
+  evt:
+    default_quantile: 0.95
+    min_exceedances: 25
+    candidate_quantiles: [0.90, 0.925, 0.95, 0.975]
+  adaptive_pooled_evt:
+    candidate_quantiles: [0.90, 0.925, 0.95, 0.975]
+    min_exceedances: 25
+    switch_penalty: 0.08
+    pooling_shrinkage_strength: 35.0
+    decay_factor_normal: 0.998
+    decay_factor_drift: 0.975
+    drift_ks_alpha: 0.01
+    drift_ph_threshold: 4.5
+    bootstrap_replicates: 150
+    block_length: 10
+
+crisis_windows:
+  - id: "china_deval_2015_2016"
+    label: "2015-2016 Market Turbulence"
+    start: "2015-08-01"
+    end: "2016-02-29"
+    rationale: "Global commodity downturn and CNY devaluation spillover"
+  - id: "ilfs_stress_2018"
+    label: "2018 Credit & Market Stress"
+    start: "2018-09-01"
+    end: "2018-11-30"
+    rationale: "Domestic NBFC liquidity stress and rising US rates"
+  - id: "covid_2020"
+    label: "2020 COVID-19 Disruption"
+    start: "2020-02-19"
+    end: "2020-06-30"
+    rationale: "Pandemic shock and nationwide lockdown"
+  - id: "tightening_2022"
+    label: "2022 Monetary Tightening & Geopolitics"
+    start: "2022-01-01"
+    end: "2022-06-30"
+    rationale: "Global rate-hiking cycle and energy supply shock"

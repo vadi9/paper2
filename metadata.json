@@ -1,0 +1,6 @@
+{
+  "name": "TailRisk Lab",
+  "description": "Quantitative research platform for Adaptive Extreme Value Learning, GARCH-EVT modeling, Value at Risk, and Expected Shortfall estimation in Indian equity markets.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
